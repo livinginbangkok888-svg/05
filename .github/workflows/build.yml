@@ -2,7 +2,7 @@ name: Compilar N00000 V.59 VST3 (Windows)
 on: [push, workflow_dispatch]
 jobs:
   windows:
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
       - name: WebView2 (NuGet)
