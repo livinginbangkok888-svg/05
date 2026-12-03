@@ -1,0 +1,13 @@
+# LIVE · Refill: probabilidad de roll en el último cuarto de cada barra (longitudes 2/4/8/16 golpes, rampas arriba/abajo)
+import sys
+s=open(sys.argv[1],encoding='utf-8').read()
+def rep(o,n):
+    global s
+    assert s.count(o)==1,(s.count(o),o[:80]); s=s.replace(o,n)
+rep("PD.push(['dl' + t + '_' + k, 'T' + t + ' LIVE ' + n, -1, 1, 0, 'l', '', 'DRUMS']);",
+    "PD.push(['dl' + t + '_' + k, 'T' + t + ' LIVE ' + n, -1, 1, 0, 'l', '', 'DRUMS']); PD.push(['dl_rfl', 'LIVE REFILL', 0, 1, 0, 'l', '', 'DRUMS'], ['dl_rfll', 'LIVE REFILL LENGTHS', 0, 15, 14, 'i', '', 'DRUMS'], ['dl_rflr', 'LIVE REFILL RAMPS', 0, 3, 0, 'i', '', 'DRUMS']); for (let t = 1; t <= 8; t++) PD.push(['dl' + t + '_rfl', 'T' + t + ' LIVE REFILL', 0, 1, 0, 'l', '', 'DRUMS']);")
+rep("    this.klBlock(e, N);\n    const sps",
+    "    { const RA = this.rfA || (this.rfA = new Float64Array(GDTR)); let any = 0; for (let t = 0; t < GDTR; t++) { const v = clamp(S[I.dl_rfl] + S[I.dl1_rfl + t], 0, 1); RA[t] = v; if (v > 0) any = 1; } this.rfOn = any; const mk = (S[I.dl_rfll] | 0) * 4 + (S[I.dl_rflr] | 0); if (mk !== this.rfMk) { this.rfMk = mk; const m = S[I.dl_rfll] | 0, r = S[I.dl_rflr] | 0; this.rfLs = [2, 4, 8, 16].filter((_, i) => (m >> i) & 1); if (!this.rfLs.length) this.rfLs = [4]; this.rfRm = [0.9, -0.9].filter((_, i) => (r >> i) & 1); if (!this.rfRm.length) this.rfRm = [0]; } }\n    this.klBlock(e, N);\n    const sps")
+rep("        if (!(vel > 0)) continue;\n        if (vel < 0.85 && gqH(v * 131 + t, ss, 12)",
+    "        if (this.rfOn && this.rfA[t] > 0) { const TL = tl > 0 && !bar ? tl : L, bl = Math.min(16, TL), qs = Math.floor(bl * 3 / 4), kk = ss % bl, b0s = ss - kk; if (bl >= 4 && kk >= qs) { let no = 0; for (let q = 0; q < TL && !no; q++) { const b = GDH + (t * GDST + q) * GDSF; if (A[b] > 0 && ((A[b + 7] || 1) > 1.001 || (A[b + 25] | 0) > 0)) no = 1; } if (!no) { const am = this.rfA[t], hz = (j, k) => gqH(seed + tc * 613 + 71, t * 64 + b0s + j, 60 + k), on = j => A[GDH + (t * GDST + b0s + j) * GDSF] > 0; let cov = 0; for (let j = qs; j < kk && !cov; j++) if (on(j) && hz(j, 0) < am && hz(j, 1) < 0.5) cov = 1; if (cov) vel = 0; else if (vel > 0 && hz(kk, 0) < am) { const LS = this.rfLs, RM = this.rfRm; rk = LS[Math.min(LS.length - 1, Math.floor(hz(kk, 3) * LS.length))]; r2 = 0; rs = hz(kk, 1) < 0.5 ? bl - kk : 1; rv = RM[Math.min(RM.length - 1, Math.floor(hz(kk, 2) * RM.length))]; ra = 0; vc = 0; pr = 100; cnd = 0; } } } } /* LIVE Refill */\n        if (!(vel > 0)) continue;\n        if (vel < 0.85 && gqH(v * 131 + t, ss, 12)")
+open(sys.argv[2],'w',encoding='utf-8').write(s); print('ok')

@@ -1,0 +1,19 @@
+name: Compilar N00000 V.59 VST3 (Windows)
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: WebView2 (NuGet)
+        run: nuget install Microsoft.Web.WebView2 -Version 1.0.3485.44 -OutputDirectory deps\webview2
+      - name: Configurar
+        run: cmake -S plugin -B build -G "Visual Studio 17 2022" -A x64 "-DJUCE_WEBVIEW2_PACKAGE_LOCATION=${{ github.workspace }}\deps\webview2"
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: N00000-V59-VST3-Windows
+          path: |
+            build/N00000_artefacts/Release/VST3/
+            build/N00000_artefacts/Release/Standalone/

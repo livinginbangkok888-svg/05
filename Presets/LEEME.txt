@@ -1,0 +1,3 @@
+Aqui van tus presets (.mgp).
+Pega aqui la carpeta "Presets" que descargas con Export all (se mezcla con esta).
+Para usarlos en el VST3: doble clic en copiar_presets.bat (o copia el contenido a Documentos\N00000 V.02\Presets).

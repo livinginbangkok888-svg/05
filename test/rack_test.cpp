@@ -1,0 +1,14 @@
+#include "../plugin/Source/engine/FxRack.h"
+#include <cstdio>
+using namespace mg;
+struct E { std::vector<double> P, S; double beat = 0, bpm = 120; int drx = 0; double sc25 = 0.01, sc = 0.002, dcC = 0.995, agK = 0.001; std::vector<double> SIN; double teqV = 0; std::vector<double> teqD; const double* dxA = nullptr; const double* dvA = nullptr; const double* hsdA = nullptr; int hsN = 0; };
+int main() { const double sr = 48000; E e; e.P.resize (NP); for (int i = 0; i < NP; i++) e.P[(size_t) i] = PD[i].def; auto set = [&] (const char* k, double v) { e.P[(size_t) pidx (k)] = v; };
+  set ("rect", 0.3); set ("xor", 5); set ("dith", 0.01); set ("crush", 8); set ("reso", 0.4); set ("soft", 0.3); set ("mosh", 0.5); set ("dech", 3000); set ("afint", 1); set ("drv", 1.5); set ("dspag", 1); set ("phmix", 0.7); set ("flmix", 0.6); set ("phdep", 0.5); set ("fldep", 0.6); set ("phfb", 0.5); set ("flfb", 0.5); set ("fldl", 3); set ("exdl", 8); set ("exw", 1.2); set ("exmix", 0.7); set ("vowq", 2); set ("dmo_on", 1); set ("dmo_type", 0); set ("dmo_depth", 0.6); set ("dmo_fb", 0.4); set ("dmo_mix", 0.5); set ("exlo", 300);
+  e.S = e.P; e.SIN.resize (16384); for (int i = 0; i < 16384; i++) e.SIN[(size_t) i] = std::sin (i / 16384.0 * 6.283185307179586);
+  double qE[32] {}; qE[0] = 0.6; qE[1] = 0.5; qE[2] = 0.5; qE[3] = 0.5; qE[4] = 1; qE[8] = 1; qE[9] = 1; qE[24] = 0.5;
+  FxFrame f; f.S = e.S.data(); const double eq[6] = { 100, 1000, 8000, 3, -2, 4 }; for (int i = 0; i < 6; i++) f.eq[i] = eq[i]; f.tLP = 9000; f.tHP = 80; f.dspT = 1; f.fold = 1.5; f.phOn = true; f.flOn = true; f.phsy = 8; f.flsy = 3; f.gsy = 4; f.phR = 0.4; f.flR = 0.3; f.cWidth = 1.4; f.drv = 2; f.dnrm = 0.9; f.dAm = 0.5; f.chM = 0.6; f.chD = 100; f.cinc = 0.31 / sr; f.vwM = 0.4;
+  f.wLo = 0.8; f.wMid = 1.3; f.wHi = 1.5; f.wPh = 0.2; f.wAL = 0.02; f.wAH = 0.2; f.blurM = 0.5; f.blFb = 0.7; f.blIn = 0.71; f.blDamp = 0.5; f.lcA = 0.01; f.hiss = 0.01; f.srr = 0.4; f.qz = 64; f.lfmix = 0.5; f.gInc = 0.0001; f.gwid = 0.6; f.gK = 0.05; f.qE = qE; f.ottLo = 200; f.ottHi = 3000; const double w3[3] = { 0.806, 0.242, 0.0726 }; for (int i = 0; i < 18; i++) f.vwC[i] = w3[i % 3];
+  FxRack R (sr, 1234); std::vector<double> o; const int m = 0x7ffff & ~(1 << 15) & ~(1 << 17) & ~(1 << 18);
+  for (int b = 0; b < 600; b++) { R.block (e, f); for (int n = 0; n < 128; n++) { const int i = b * 128 + n; R.iL = std::sin (i * 0.021) * 0.6 + ((i % 3000) < 30 ? 0.9 : 0); R.iR = std::sin (i * 0.017) * 0.5; R.run (e, m, f); o.push_back (R.oL); o.push_back (R.oR); } e.beat += 128 * 2 / sr; }
+  FILE* fp = fopen ("/tmp/rack.f64", "rb"); std::vector<double> ref (o.size()); fread (ref.data(), 8, ref.size(), fp); fclose (fp);
+  double md = 0, s = 0; long first = -1; for (size_t i = 0; i < o.size(); i++) { s += std::abs (ref[i]); const double d = std::abs (o[i] - ref[i]); if (d > md) md = d; if (d > 1e-9 && first < 0) first = (long) i; } printf ("rack sum %.6g maxdiff %.3g first %ld\n", s, md, first); }

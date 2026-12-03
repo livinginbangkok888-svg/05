@@ -1,0 +1,15 @@
+// Motor completo N00000 V59 (C++), incluye todas las partes.
+#pragma once
+#include "Engine.h"
+#include "Engine_a.inl"
+#include "Engine_b.inl"
+#include "Engine_c.inl"
+#include "Engine_d.inl"
+#include "Engine_e.inl"
+#include "Engine_f.inl"
+#include "Engine_g.inl"
+#include "Engine_h.inl"
+#include "Engine_i.inl"
+#include "Engine_j.inl"
+#include "Engine_k.inl"
+#include "Engine_x.inl"
