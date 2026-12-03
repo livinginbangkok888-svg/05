@@ -36,6 +36,7 @@ juce_add_binary_data(N00000Data SOURCES Resources/index.html)
 target_sources(N00000 PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
 target_include_directories(N00000 PRIVATE Source Source/engine)
 target_compile_definitions(N00000 PUBLIC
+    _USE_MATH_DEFINES
     JUCE_WEB_BROWSER=1
     JUCE_USE_WIN_WEBVIEW2_WITH_STATIC_LINKING=1
     JUCE_USE_CURL=0

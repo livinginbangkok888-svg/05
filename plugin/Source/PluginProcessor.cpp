@@ -2,12 +2,16 @@
 #include "PluginEditor.h"
 using namespace juce;
 
-static AudioProcessor::BusesProperties makeBuses()
+struct BusHelper : AudioProcessor
 {
-    auto b = AudioProcessor::BusesProperties().withOutput ("Main", AudioChannelSet::stereo(), true);
-    for (int k = 0; k < N0Processor::NAUX; ++k) b = b.withOutput ("Out " + String (k + 2), AudioChannelSet::stereo(), false);
-    return b;
-}
+    static BusesProperties make()
+    {
+        auto b = BusesProperties().withOutput ("Main", AudioChannelSet::stereo(), true);
+        for (int k = 0; k < N0Processor::NAUX; ++k) b = b.withOutput ("Out " + String (k + 2), AudioChannelSet::stereo(), false);
+        return b;
+    }
+};
+static AudioProcessor::BusesProperties makeBuses() { return BusHelper::make(); }
 
 N0Processor::N0Processor() : AudioProcessor (makeBuses())
 {
