@@ -11,9 +11,8 @@ struct BusHelper : AudioProcessor
         return b;
     }
 };
-static AudioProcessor::BusesProperties makeBuses() { return BusHelper::make(); }
 
-N0Processor::N0Processor() : AudioProcessor (makeBuses())
+N0Processor::N0Processor() : AudioProcessor (BusHelper::make())
 {
     formats.registerBasicFormats();
     for (int k = 0; k < mg::NP; ++k)
